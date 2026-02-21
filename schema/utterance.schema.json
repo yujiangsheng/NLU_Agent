@@ -1,0 +1,478 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/utterance.schema.json",
+  "title": "Universal Utterance Semantic IR",
+  "description": "A predicate-argument centered, extensible representation for natural language utterances.",
+  "type": "object",
+  "required": [
+    "type",
+    "speech_act",
+    "polarity",
+    "modality",
+    "propositions",
+    "entities",
+    "metadata"
+  ],
+  "properties": {
+    "type": {
+      "const": "utterance"
+    },
+    "utterance_id": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "speech_act": {
+      "enum": ["assert", "question", "request", "command", "exclaim", "other"]
+    },
+    "polarity": {
+      "enum": ["pos", "neg", "unknown"]
+    },
+    "modality": {
+      "$ref": "#/$defs/modality"
+    },
+    "epistemics": {
+      "$ref": "#/$defs/epistemics"
+    },
+    "propositions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/proposition"
+      }
+    },
+    "links": {
+      "type": "array",
+      "description": "Graph links between propositions.",
+      "items": {
+        "$ref": "#/$defs/propositionLink"
+      },
+      "default": []
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity"
+      }
+    },
+    "time": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/timeExpression"
+      },
+      "default": []
+    },
+    "pragmatics": {
+      "$ref": "#/$defs/pragmatics"
+    },
+    "embedding": {
+      "$ref": "#/$defs/embedding"
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    }
+  },
+  "$defs": {
+    "refText": {
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "normalized": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "modality": {
+      "type": "object",
+      "required": ["type", "source", "strength"],
+      "properties": {
+        "type": {
+          "enum": [
+            "factual",
+            "possible",
+            "probable",
+            "necessary",
+            "obligatory",
+            "desirable",
+            "counterfactual",
+            "unknown"
+          ]
+        },
+        "source": {
+          "enum": ["speaker", "quoted", "reported", "unknown"]
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "epistemics": {
+      "type": "object",
+      "properties": {
+        "evidentiality": {
+          "enum": ["direct", "hearsay", "inferred", "unknown"],
+          "default": "unknown"
+        },
+        "certainty": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "attribution": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "predicate": {
+      "type": "object",
+      "required": ["lemma"],
+      "properties": {
+        "lemma": {
+          "type": "string"
+        },
+        "sense": {
+          "type": "string"
+        },
+        "frame": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "argument": {
+      "type": "object",
+      "required": ["role", "value"],
+      "properties": {
+        "role": {
+          "type": "string",
+          "description": "Open role set; optionally aligned via role_inventory."
+        },
+        "value": {
+          "$ref": "#/$defs/refText"
+        },
+        "inventory_role": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "modifier": {
+      "type": "object",
+      "required": ["type", "value"],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/refText"
+        }
+      },
+      "additionalProperties": false
+    },
+    "quantifiedItem": {
+      "type": "object",
+      "required": ["ref", "scope"],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "scope": {
+          "enum": ["all", "some", "most", "few", "exact", "unknown"]
+        },
+        "count": {
+          "type": ["number", "null"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "comparative": {
+      "type": "object",
+      "required": ["dimension", "operator", "than"],
+      "properties": {
+        "dimension": {
+          "type": "string"
+        },
+        "operator": {
+          "enum": [">", "<", "=", ">=", "<=", "argmax", "argmin", "unknown"]
+        },
+        "than": {
+          "$ref": "#/$defs/refText"
+        }
+      },
+      "additionalProperties": false
+    },
+    "conditional": {
+      "type": "object",
+      "required": ["if", "then"],
+      "properties": {
+        "if": {
+          "type": "string"
+        },
+        "then": {
+          "type": "string"
+        },
+        "else": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "coreference": {
+      "type": "object",
+      "required": ["mention", "ref", "confidence"],
+      "properties": {
+        "mention": {
+          "type": "string"
+        },
+        "ref": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "proposition": {
+      "type": "object",
+      "required": ["id", "kind", "predicate", "arguments"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "event",
+            "state",
+            "relation",
+            "quantified",
+            "conditional",
+            "comparative",
+            "definition",
+            "unknown"
+          ]
+        },
+        "predicate": {
+          "$ref": "#/$defs/predicate"
+        },
+        "arguments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/argument"
+          }
+        },
+        "modifiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/modifier"
+          },
+          "default": []
+        },
+        "quantification": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/quantifiedItem"
+              },
+              "default": []
+            }
+          },
+          "additionalProperties": false,
+          "default": {
+            "items": []
+          }
+        },
+        "comparatives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/comparative"
+          },
+          "default": []
+        },
+        "conditionals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/conditional"
+          },
+          "default": []
+        },
+        "coreference": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/coreference"
+          },
+          "default": []
+        },
+        "role_inventory": {
+          "type": "string",
+          "enum": ["propbank", "framenet", "ud", "custom", "unknown"],
+          "default": "unknown"
+        }
+      },
+      "additionalProperties": false
+    },
+    "propositionLink": {
+      "type": "object",
+      "required": ["from", "to", "relation"],
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "and",
+            "or",
+            "not",
+            "cause",
+            "condition",
+            "concession",
+            "contrast",
+            "temporal_before",
+            "temporal_after",
+            "elaboration",
+            "unknown"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "entity": {
+      "type": "object",
+      "required": ["ref", "type"],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "type": {
+          "enum": ["person", "org", "thing", "concept", "event", "unknown"]
+        },
+        "name": {
+          "type": "string"
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      },
+      "additionalProperties": false
+    },
+    "timeExpression": {
+      "type": "object",
+      "required": ["ref", "text"],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "normalized": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "pragmatics": {
+      "type": "object",
+      "properties": {
+        "implicature": {
+          "type": "string"
+        },
+        "sentiment": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "stance": {
+          "type": "string"
+        },
+        "sarcasm": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "embedding": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "vectors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "values"],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "default": []
+        }
+      },
+      "additionalProperties": false
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["language", "confidence", "unknown_slots"],
+      "properties": {
+        "language": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "unknown_slots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

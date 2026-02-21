@@ -1,0 +1,473 @@
+[
+  {
+    "type": "utterance",
+    "utterance_id": "u_zh_001",
+    "text": "张三昨天在上海买了一台电脑。",
+    "speech_act": "assert",
+    "polarity": "pos",
+    "modality": {
+      "type": "factual",
+      "source": "speaker",
+      "strength": 0.95
+    },
+    "epistemics": {
+      "evidentiality": "direct",
+      "certainty": 0.93,
+      "attribution": "speaker"
+    },
+    "propositions": [
+      {
+        "id": "P1",
+        "kind": "event",
+        "predicate": {
+          "lemma": "买",
+          "sense": "buy.01",
+          "frame": "Commerce_buy"
+        },
+        "arguments": [
+          {
+            "role": "agent",
+            "value": {
+              "ref": "E1",
+              "text": "张三"
+            }
+          },
+          {
+            "role": "patient",
+            "value": {
+              "ref": "E2",
+              "text": "电脑"
+            }
+          }
+        ],
+        "modifiers": [
+          {
+            "type": "time",
+            "value": {
+              "ref": "T1",
+              "text": "昨天"
+            }
+          },
+          {
+            "type": "location",
+            "value": {
+              "ref": "L1",
+              "text": "上海"
+            }
+          }
+        ],
+        "quantification": {
+          "items": [
+            {
+              "ref": "E2",
+              "scope": "exact",
+              "count": 1
+            }
+          ]
+        },
+        "comparatives": [],
+        "conditionals": [],
+        "coreference": [],
+        "role_inventory": "custom"
+      }
+    ],
+    "links": [],
+    "entities": [
+      {
+        "ref": "E1",
+        "type": "person",
+        "name": "张三",
+        "attributes": []
+      },
+      {
+        "ref": "E2",
+        "type": "thing",
+        "name": "电脑",
+        "attributes": []
+      },
+      {
+        "ref": "L1",
+        "type": "thing",
+        "name": "上海",
+        "attributes": ["location"]
+      }
+    ],
+    "time": [
+      {
+        "ref": "T1",
+        "normalized": "PAST_REF",
+        "text": "昨天"
+      }
+    ],
+    "pragmatics": {
+      "sentiment": 0.0,
+      "stance": "neutral"
+    },
+    "metadata": {
+      "language": "zh",
+      "confidence": 0.92,
+      "unknown_slots": [],
+      "created_at": "2026-02-20T00:00:00Z"
+    }
+  },
+  {
+    "type": "utterance",
+    "utterance_id": "u_zh_002",
+    "text": "张三可能没有买电脑。",
+    "speech_act": "assert",
+    "polarity": "neg",
+    "modality": {
+      "type": "possible",
+      "source": "speaker",
+      "strength": 0.55
+    },
+    "epistemics": {
+      "evidentiality": "inferred",
+      "certainty": 0.52,
+      "attribution": "speaker"
+    },
+    "propositions": [
+      {
+        "id": "P1",
+        "kind": "event",
+        "predicate": {
+          "lemma": "买",
+          "sense": "buy.01",
+          "frame": "Commerce_buy"
+        },
+        "arguments": [
+          {
+            "role": "agent",
+            "value": {
+              "ref": "E1",
+              "text": "张三"
+            }
+          },
+          {
+            "role": "patient",
+            "value": {
+              "ref": "E2",
+              "text": "电脑"
+            }
+          }
+        ],
+        "modifiers": [],
+        "quantification": {
+          "items": []
+        },
+        "comparatives": [],
+        "conditionals": [],
+        "coreference": [],
+        "role_inventory": "custom"
+      }
+    ],
+    "links": [],
+    "entities": [
+      {
+        "ref": "E1",
+        "type": "person",
+        "name": "张三",
+        "attributes": []
+      },
+      {
+        "ref": "E2",
+        "type": "thing",
+        "name": "电脑",
+        "attributes": []
+      }
+    ],
+    "time": [],
+    "pragmatics": {
+      "sentiment": 0.0,
+      "stance": "uncertain"
+    },
+    "metadata": {
+      "language": "zh",
+      "confidence": 0.81,
+      "unknown_slots": [],
+      "created_at": "2026-02-20T00:00:00Z"
+    }
+  },
+  {
+    "type": "utterance",
+    "utterance_id": "u_zh_003",
+    "text": "张三买了什么？",
+    "speech_act": "question",
+    "polarity": "unknown",
+    "modality": {
+      "type": "unknown",
+      "source": "speaker",
+      "strength": 0.5
+    },
+    "epistemics": {
+      "evidentiality": "unknown",
+      "certainty": 0.5,
+      "attribution": "speaker"
+    },
+    "propositions": [
+      {
+        "id": "P1",
+        "kind": "event",
+        "predicate": {
+          "lemma": "买",
+          "sense": "buy.01",
+          "frame": "Commerce_buy"
+        },
+        "arguments": [
+          {
+            "role": "agent",
+            "value": {
+              "ref": "E1",
+              "text": "张三"
+            }
+          },
+          {
+            "role": "patient",
+            "value": {
+              "ref": "WH1",
+              "text": "什么"
+            }
+          }
+        ],
+        "modifiers": [],
+        "quantification": {
+          "items": []
+        },
+        "comparatives": [],
+        "conditionals": [],
+        "coreference": [],
+        "role_inventory": "custom"
+      }
+    ],
+    "links": [],
+    "entities": [
+      {
+        "ref": "E1",
+        "type": "person",
+        "name": "张三",
+        "attributes": []
+      },
+      {
+        "ref": "WH1",
+        "type": "unknown",
+        "name": "什么",
+        "attributes": ["wh"]
+      }
+    ],
+    "time": [],
+    "pragmatics": {
+      "sentiment": 0.0,
+      "stance": "inquiry"
+    },
+    "metadata": {
+      "language": "zh",
+      "confidence": 0.88,
+      "unknown_slots": ["patient"],
+      "created_at": "2026-02-20T00:00:00Z"
+    }
+  },
+  {
+    "type": "utterance",
+    "utterance_id": "u_zh_004",
+    "text": "如果下雨，我就不去。",
+    "speech_act": "assert",
+    "polarity": "unknown",
+    "modality": {
+      "type": "factual",
+      "source": "speaker",
+      "strength": 0.9
+    },
+    "epistemics": {
+      "evidentiality": "inferred",
+      "certainty": 0.78,
+      "attribution": "speaker"
+    },
+    "propositions": [
+      {
+        "id": "P_if",
+        "kind": "event",
+        "predicate": {
+          "lemma": "下雨",
+          "sense": "rain.01",
+          "frame": "Precipitation"
+        },
+        "arguments": [],
+        "modifiers": [],
+        "quantification": {
+          "items": []
+        },
+        "comparatives": [],
+        "conditionals": [],
+        "coreference": [],
+        "role_inventory": "custom"
+      },
+      {
+        "id": "P_then",
+        "kind": "event",
+        "predicate": {
+          "lemma": "去",
+          "sense": "go.01",
+          "frame": "Motion"
+        },
+        "arguments": [
+          {
+            "role": "agent",
+            "value": {
+              "ref": "E1",
+              "text": "我"
+            }
+          }
+        ],
+        "modifiers": [
+          {
+            "type": "polarity",
+            "value": {
+              "text": "不"
+            }
+          }
+        ],
+        "quantification": {
+          "items": []
+        },
+        "comparatives": [],
+        "conditionals": [
+          {
+            "if": "P_if",
+            "then": "P_then"
+          }
+        ],
+        "coreference": [],
+        "role_inventory": "custom"
+      }
+    ],
+    "links": [
+      {
+        "from": "P_if",
+        "to": "P_then",
+        "relation": "condition"
+      }
+    ],
+    "entities": [
+      {
+        "ref": "E1",
+        "type": "person",
+        "name": "我",
+        "attributes": []
+      }
+    ],
+    "time": [],
+    "pragmatics": {
+      "sentiment": -0.1,
+      "stance": "commitment"
+    },
+    "metadata": {
+      "language": "zh",
+      "confidence": 0.85,
+      "unknown_slots": [],
+      "created_at": "2026-02-20T00:00:00Z"
+    }
+  },
+  {
+    "type": "utterance",
+    "utterance_id": "u_en_001",
+    "text": "He arrived and apologized.",
+    "speech_act": "assert",
+    "polarity": "pos",
+    "modality": {
+      "type": "factual",
+      "source": "speaker",
+      "strength": 0.94
+    },
+    "epistemics": {
+      "evidentiality": "direct",
+      "certainty": 0.9,
+      "attribution": "speaker"
+    },
+    "propositions": [
+      {
+        "id": "P1",
+        "kind": "event",
+        "predicate": {
+          "lemma": "arrive",
+          "sense": "arrive.01",
+          "frame": "Arriving"
+        },
+        "arguments": [
+          {
+            "role": "agent",
+            "value": {
+              "ref": "E1",
+              "text": "He"
+            }
+          }
+        ],
+        "modifiers": [],
+        "quantification": {
+          "items": []
+        },
+        "comparatives": [],
+        "conditionals": [],
+        "coreference": [],
+        "role_inventory": "propbank"
+      },
+      {
+        "id": "P2",
+        "kind": "event",
+        "predicate": {
+          "lemma": "apologize",
+          "sense": "apologize.01",
+          "frame": "Request_scenario"
+        },
+        "arguments": [
+          {
+            "role": "agent",
+            "value": {
+              "ref": "E1",
+              "text": "He"
+            }
+          }
+        ],
+        "modifiers": [],
+        "quantification": {
+          "items": []
+        },
+        "comparatives": [],
+        "conditionals": [],
+        "coreference": [
+          {
+            "mention": "He",
+            "ref": "E1",
+            "confidence": 0.99
+          }
+        ],
+        "role_inventory": "propbank"
+      }
+    ],
+    "links": [
+      {
+        "from": "P1",
+        "to": "P2",
+        "relation": "and"
+      }
+    ],
+    "entities": [
+      {
+        "ref": "E1",
+        "type": "person",
+        "name": "he",
+        "attributes": []
+      }
+    ],
+    "time": [],
+    "pragmatics": {
+      "sentiment": -0.1,
+      "stance": "narrative"
+    },
+    "metadata": {
+      "language": "en",
+      "confidence": 0.9,
+      "unknown_slots": [],
+      "created_at": "2026-02-20T00:00:00Z"
+    }
+  }
+]

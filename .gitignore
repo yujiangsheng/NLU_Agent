@@ -1,0 +1,21 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+.vscode/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+
+# Runtime data (keep code-focused repo)
+data/
+test_output/
